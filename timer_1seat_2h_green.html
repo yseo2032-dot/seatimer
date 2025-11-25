@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>카페 자리 타이머 - 1번 자리</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #d9f7be; /* 연두색 배경 */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 24px 28px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #52c41a; /* 연두색 포인트 */
+    }
+    .seat-label {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+    #time-display {
+      font-size: 48px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin: 16px 0 24px;
+      color: #389e0d; /* 진한 연두색 */
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    #start {
+      background: #73d13d; /* 연두색 버튼 */
+      color: white;
+    }
+    #reset {
+      background: #e0e0e0;
+      color: #333;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>카페 자리 타이머</h1>
+    <div class="seat-label">
+      현재 자리: <strong>1번</strong>
+    </div>
+    <div id="time-display">120:00</div>
+
+    <div class="controls">
+      <button id="start">시작</button>
+      <button id="reset">리셋</button>
+    </div>
+
+    <div class="status" id="status-text">
+      시작 버튼을 누르면 타이머가 작동합니다.
+    </div>
+  </div>
+
+  <script>
+    // 2시간 = 120분 = 7200초
+    const duration = 120 * 60;
+    let remaining = duration;
+    let intervalId = null;
+
+    const display = document.getElementById("time-display");
+    const statusText = document.getElementById("status-text");
+
+    function renderTime() {
+      const min = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const sec = String(remaining % 60).padStart(2, "0");
+      display.textContent = `${min}:${sec}`;
+    }
+
+    function startTimer() {
+      if (intervalId !== null) return;
+
+      statusText.textContent = "타이머가 작동 중입니다.";
+      intervalId = setInterval(() => {
+        remaining--;
+        renderTime();
+
+        if (remaining <= 0) {
+          clearInterval(intervalId);
+          intervalId = null;
+          remaining = 0;
+          renderTime();
+          statusText.textContent = "시간이 종료되었습니다.";
+          alert("1번 자리 이용 시간이 종료되었습니다.");
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(intervalId);
+      intervalId = null;
+      remaining = duration;
+      renderTime();
+      statusText.textContent = "타이머가 리셋되었습니다.";
+    }
+
+    document.getElementById("start").addEventListener("click", startTimer);
+    document.getElementById("reset").addEventListener("click", resetTimer);
+
+    renderTime();
+  </script>
+</body>
+</html>
